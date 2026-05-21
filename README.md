@@ -2,8 +2,6 @@
 
 This project investigates how **data quality** influences the performance of different **Named Entity Recognition (NER)** models. It systematically introduces **noise** into datasets (train, validation, and test sets) at varying **noise rates** and **stages** to measure robustness and generalization of various NER architectures.
 
-> 📚 **This work was conducted as part of a study in collaboration with the [DFKI Speech & Language Technology Lab](https://www.dfki.de/en/web/research/research-departments/speech-and-language-technology)**
-
 ## 🗂️ Repository Structure
 
 ```bash
@@ -12,8 +10,7 @@ ner-quality-impact/
 ├── docs/                     # Research docs
 ├── notebooks/                # Example notebooks
 ├── scripts/                  # Execution scripts
-│   ├── run_profile.sh
-│   └── run_profile_pegasus.sh
+│   └── run_profile.sh
 ├── src/                      # Core source code
 │   ├── noise/                # Noise generation modules
 │   │  ├── utils/             # Helper utilities for noise generation
@@ -39,10 +36,10 @@ ner-quality-impact/
 Clone the repository and install the dependencies:
 
 ```bash
-git clone https://github.com/denis-trtnr/ner-quality-impact.git
+git clone <anonyimzed-for-review>
 ```
 ```bash
-cd ner-quality-impact
+cd <anonyimzed-for-review>
 ```
 ```bash
 pip install -r requirements.txt
@@ -67,14 +64,8 @@ python -m src.train \
 
 
 ### 2️⃣ Using Provided Shell Scripts
-💻 Local Execution
 ```bash
 bash scripts/run_profile.sh bert-base-cased src/profiles/orthographic/orthographic_p0.1_test_all.yaml
-
-```
-🦄 [Pegasus](https://pegasus.dfki.de/) Cluster 
-```bash
-bash scripts/run_profile_pegasus.sh bert-base-cased src/profiles/orthographic/orthographic_p0.1_test_all.yaml
 
 ```
 ---
@@ -94,11 +85,6 @@ Run a sweep:
 ```bash
 wandb sweep sweep_config_baseline.yaml
 wandb agent <YOUR_SWEEP_ID>
-```
-
-Example for using on cluster (using [Pegasus Bridle Wrapper](https://github.com/DFKI-NLP/pegasus-bridle)):
-```bash
-bash /home/dtrautner/dev/pegasus-bridle/wrapper.sh wandb agent <YOUR_SWEEP_ID>
 ```
 
 
